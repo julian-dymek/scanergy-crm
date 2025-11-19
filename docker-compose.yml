@@ -1,0 +1,16 @@
+services:
+  hubspot-tools:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hubspot-tools
+    environment:
+      - HUBSPOT_ACCESS_TOKEN=${HUBSPOT_ACCESS_TOKEN}
+      - HUBSPOT_CLIENT_SECRET=${HUBSPOT_CLIENT_SECRET}
+    volumes:
+      - ./scripts:/app/scripts
+      - ./data:/app/data
+    stdin_open: true
+    tty: true
+    command: tail -f /dev/null
+
